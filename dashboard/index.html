@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Multiple Radar v2 — 209 pre-token protocols, priced</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">λ×</div>
+      <div>
+        <h1>Launch Multiple Radar <span class="vtag">v2</span></h1>
+        <p class="tagline">Every pre-token protocol in the snapshot that is not a wrapped, staked or bridged product of a trading token — priced as if it launched today, with a seven-step plan to farm each one first.</p>
+      </div>
+    </div>
+    <dl class="stats" id="stats"></dl>
+  </div>
+  <div class="ledger-strip" id="ledger"></div>
+</header>
+
+<section class="method" aria-label="How the radar prices a launch">
+  <div class="method-inner">
+    <h2>How a launch gets its price</h2>
+    <p class="method-lede">The snapshot grades its own homework. For every category, the radar learns what the market
+    already pays per dollar of TVL from the protocols whose tokens <em>do</em> trade — then prices a pre-token
+    protocol the same way, adjusted only for what the snapshot says about that protocol itself. A missing 7-day
+    change or listing date takes its category&rsquo;s median, never a neutral 1.0.</p>
+    <ol class="formula">
+      <li><strong>Base</strong><span>TVL &times; category multiple — the median market cap &divide; TVL of trading peers, winsorised at 8&times;, then shrunk toward the global median by sample count</span></li>
+      <li><strong>Momentum</strong><span>&times; 1 + 7-day TVL change &times; 0.5, change clamped to &minus;60%&hellip;+150% (change is in per cent in the snapshot)</span></li>
+      <li><strong>Maturity</strong><span>&times; up to 1.5 for years operated with no token — scarcity compounds</span></li>
+      <li><strong>Reach</strong><span>&times; +4% per extra chain, capped at 1.25 — wider day-one distribution</span></li>
+    </ol>
+    <details class="multiples-box">
+      <summary>Learned category multiples — every category, with its sample count <span class="hint">(shrunk multiple &middot; raw median &middot; trading peers)</span></summary>
+      <table class="multiples" id="multiples">
+        <thead><tr><th>Category</th><th class="num">Multiple</th><th class="num">Raw median</th><th class="num">Trading peers</th></tr></thead>
+        <tbody id="multrows"></tbody>
+      </table>
+    </details>
+  </div>
+</section>
+
+<main class="board-wrap">
+  <div class="controls" role="search">
+    <label class="control grow">Search
+      <input id="q" type="search" placeholder="Protocol name or slug&hellip;" autocomplete="off">
+    </label>
+    <label class="control">Category
+      <select id="cat"><option value="">All categories</option></select>
+    </label>
+    <label class="control">Chain
+      <select id="chain"><option value="">All chains</option></select>
+    </label>
+    <label class="control">Sort by
+      <select id="sort">
+        <option value="rank">Implied value</option>
+        <option value="tvl">TVL</option>
+        <option value="change">7-day change</option>
+        <option value="multiple">Category multiple</option>
+        <option value="age">Age without a token</option>
+        <option value="pertvl">Value &divide; TVL</option>
+      </select>
+    </label>
+    <label class="control check">
+      <input id="watch" type="checkbox"> Watchlist only
+    </label>
+    <div class="presets">
+      <button type="button" data-preset="all">All 209</button>
+      <button type="button" data-preset="watchlist">Watchlist</button>
+      <button type="button" data-preset="top25">Top 25</button>
+      <button type="button" data-preset="movers">Biggest movers</button>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+  </div>
+
+  <div class="board-grid">
+    <div class="table-scroll">
+      <table class="board" id="board">
+        <thead><tr>
+          <th class="num sortable" data-sort="rank">#</th><th class="sortable" data-sort="name">Protocol</th><th>Category</th>
+          <th class="num sortable" data-sort="tvl">TVL</th>
+          <th class="num sortable" data-sort="change">7d</th>
+          <th class="num sortable" data-sort="multiple">Multiple</th>
+          <th class="num sortable" data-sort="rank">Implied value</th><th class="bar-cell">Value / TVL</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="empty" id="empty" hidden>No protocol matches that filter. Loosen the search — the radar only prices protocols that record no token.</p>
+    </div>
+    <aside class="detail" id="detail" aria-label="Protocol detail"></aside>
+  </div>
+</main>
+
+<footer class="foot">
+  <p>Data: the sealed DefiLlama snapshot of <span id="asof"></span> — <span id="scanned"></span>.
+  An implied value is this radar&rsquo;s own model claim about a launch that may never happen; it is not a prediction and not financial advice.
+  Protocols are described as recording no token, per the snapshot&rsquo;s record. Versioned releases are flagged in the detail view: DefiLlama tracks them as separate protocols with their own TVL. Model: launch-multiple-2.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
